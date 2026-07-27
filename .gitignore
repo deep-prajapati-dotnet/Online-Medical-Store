@@ -1,0 +1,18 @@
+# Build folders
+Bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Backup folders
+Backup Database/
+ppt & srs/
+
+# Temporary files
+*.cache
+*.tmp
+Thumbs.db
+Desktop.ini

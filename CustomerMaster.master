@@ -1,0 +1,445 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="CustomerMaster.master.cs" Inherits="CustomerMaster" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>
+    <asp:ContentPlaceHolder ID="TitleContent" runat="server">
+        Customer Panel
+    </asp:ContentPlaceHolder>
+    </title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">  
+<style>
+   
+    /* General Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        /* ==================== TOP HEADER / NAVBAR ==================== */
+        .top-nav {
+            background-color: #ffffff;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-left h2 {
+            color: #0d6efd;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .nav-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+        }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Nav Icons Styling */
+        .icon-btn {
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.2s;
+        }
+        .icon-btn:hover { transform: scale(1.1); }
+        .icon-btn img { width: 28px; height: 28px; object-fit: contain; }
+
+        /* Cart Badge */
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: red;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        
+
+        /* ==================== SIDEBARS ==================== */
+        /* Account Sidebar */
+        #sidebar {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            top: 0;
+            right: 0;
+            background: linear-gradient(180deg, #2c3e50, #000);
+            overflow-x: hidden;
+            transition: 0.4s;
+            padding-top: 60px;
+            z-index: 9999;
+            color: white;
+            text-align: center;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 36px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .profile-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #0d6efd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 0 auto 15px auto;
+            border: 3px solid #fff;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            color: #ddd;
+            padding: 12px 20px;
+            text-decoration: none;
+            transition: 0.3s;
+            border-bottom: 1px solid #444;
+        }
+        .sidebar-menu a:hover {
+            background-color: #3e5570;
+            color: white;
+        }
+
+       
+        /* ==================== FOOTER ==================== */
+        .footer {
+            background: #1a252f;
+            color: #fff;
+            padding: 50px 30px 20px;
+            margin-top: 50px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-col h3 {
+            color: #2caaff;
+            margin-bottom: 20px;
+            font-size: 18px;
+            border-bottom: 2px solid #2caaff;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #bdc3c7;
+            font-size: 14px;
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+        }
+        .footer-col a:hover { color: #fff; }
+
+        .social-icons a {
+            display: inline-block;
+            margin-right: 10px;
+        }
+        .social-icons img {
+            width: 30px;
+            height: 30px;
+            transition: transform 0.2s;
+        }
+        .social-icons img:hover { transform: scale(1.2); }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #34495e;
+            margin-top: 40px;
+            padding-top: 20px;
+            font-size: 13px;
+            color: #95a5a6;
+        }
+
+        .payment-img img {
+            width: 80px;
+            height: 80px;
+            margin-right: 10px;
+            background: white;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 768px) {
+            .top-nav { flex-direction: column; gap: 15px; }
+            .nav-center { width: 100%; }
+            input[type="text"] { width: 100%; }
+            .nav-right { width: 100%; justify-content: center; }
+        }
+        /* Content */
+            .content {
+                    flex:1;
+                    padding:20px;
+                }
+        /* top bar text */
+            .header-text {
+                    font-size: 22px;
+                    font-weight: 700;
+                    color: #2c3e50;
+                    font-family: 'Poppins', sans-serif;
+                    letter-spacing: 1px;
+    
+                    text-shadow: 
+                        1px 1px 0 #ccc,
+                        2px 2px 0 #bbb,
+                        3px 3px 0 #aaa,
+                        4px 4px 5px rgba(0,0,0,0.2);
+                }
+            .header-text:hover {
+                        transform: translateY(-2px);
+                        transition: 0.3s;
+                    }
+
+
+</style>
+
+</head>
+
+<body>
+<form runat="server">
+
+    <!-- ==================== TOP NAVIGATION ==================== -->
+    <div class="top-nav">
+        
+        <!-- Left: Logo -->
+        <div class="nav-left">
+            <h2>AlphaStore</h2>
+        </div>
+
+        <!-- Center: Text -->
+        <div class="nav-center">
+            <span id="changingText" class="header-text"></span>
+        </div>
+
+        <!-- Right: Icons -->
+        <div class="nav-right">
+            
+            <!-- Home Page -->
+            <a href="UserHome.aspx">
+            <div class="icon-btn" title="Home">
+                <img src="https://cdn-icons-png.flaticon.com/512/1946/1946488.png" width="24" />
+            </div>
+            </a>
+            <!-- My Orders -->
+            <div class="icon-btn">
+                <asp:ImageButton ID="imgMyOrders" runat="server" 
+                    ImageUrl="https://cdn-icons-png.flaticon.com/512/2961/2961948.png" 
+                    Width="24px" ToolTip="My Orders" OnClick="imgMyOrders_Click" />
+            </div>
+
+            <!-- Cart -->
+            <div class="icon-btn">
+                <asp:LinkButton ID="lnkCart" runat="server" PostBackUrl="~/Cart.aspx" CssClass="cart-icon-wrapper">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" width="26" />
+                    <asp:Label ID="lblCartCount" runat="server" CssClass="cart-badge"></asp:Label>
+                </asp:LinkButton>
+            </div>
+
+            <!-- Account -->
+            <div class="icon-btn" onclick="openSidebar()" title="My Account">
+                <img src="https://cdn-icons-png.flaticon.com/512/1077/1077114.png" width="26" />
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Error Message -->
+    <div style="text-align:center; margin-top:20px;">
+        <asp:Label ID="lblMsg" runat="server" ForeColor="Red"></asp:Label>
+    </div>
+
+    <!-- ==================== ACCOUNT SIDEBAR ==================== -->
+    <div id="sidebar">
+        <a href="javascript:void(0)" class="close-btn" onclick="closeSidebar()">&times;</a>
+        
+        <div class="profile-circle">
+            <asp:Label ID="lblInitials" runat="server"></asp:Label>
+        </div>
+
+        <h3><asp:Label ID="lblUserName" runat="server"></asp:Label></h3>
+        <p style="font-size:14px; opacity:0.8;"><asp:Label ID="lblUserEmail" runat="server"></asp:Label></p>
+
+        <div class="sidebar-menu" style="margin-top:30px; text-align:left;">
+            <a href="MyOrders.aspx">📦 My Orders</a>
+            <a href="ReturnHistory.aspx">↩️ Return History</a>
+            <a href="Cart.aspx">🛒 My Cart</a>
+            <a href="EditAddress.aspx">📍 Edit Address</a>
+            <a href="ChangePassword.aspx">🔒 Change Password</a>
+            <a href="HelpCenter.aspx">❓ Help Center</a>
+        </div>
+
+        <asp:Button ID="Button1" runat="server" Text="Logout" OnClick="btnLogout_Click"
+            Style="margin-top:30px; width:80%; background:#d9534f; color:white; border:none; padding:12px; border-radius:30px; cursor:pointer; font-weight:bold;" />
+    </div>
+
+    <!-- 📄 CONTENT -->
+    <div class="content">
+        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server" />
+    </div>
+
+
+<!-- 🔻 FOOTER -->
+ <!-- ==================== FOOTER ==================== -->
+    <div class="footer">
+        <div class="footer-grid">
+            
+            <!-- Contact -->
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p>📍 KHERALU, GUJARAT</p>
+                <p>📞 +91 99098 87221</p>
+                <p>✉️ support@alphastore.com</p>
+            </div>
+
+            <!-- About -->
+            <div class="footer-col">
+                <h3>About Us</h3>
+                <p>We provide 100% genuine medicines with fast delivery and 24x7 customer support. Your health is our priority.</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <a href="PrivacyPolicy.aspx">Privacy Policy</a>
+                <a href="TermsAndConditions.aspx">Terms & Conditions</a>
+                <a href="ReturnRefundPolicy.aspx">Return & Refund</a>
+                <a href="DeliveryInformation.aspx">Delivery Info</a>
+                <a href="PrescriptionRules.aspx">Prescription Rules</a>
+            </div>
+
+            <!-- Categories -->
+            <div class="footer-col">
+               <h3>Categories</h3>
+                <p>Allopathic</p>
+                <p>Aayurvedic</p>
+                <p>Sport Injury</p>
+                <p>Personal Care&Wellness</p>
+            </div>
+
+            <!-- Payment -->
+            <div class="footer-col">
+                <h3>Payment Methods</h3>
+                <div class="payment-img">
+                    <img src="ExtraImages/codpng.png" alt="COD" />
+                    <img src="ExtraImages/upipng.png" alt="UPI" />
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <div class="social-icons">
+                <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" /></a>
+                <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" /></a>
+                <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" /></a>
+                <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" /></a>
+            </div>
+            <p>© 2026 Online Medical Store — All Rights Reserved</p>
+        </div>
+    </div>
+<script>
+    // Sidebar Functions
+    function openSidebar() {
+        document.getElementById("sidebar").style.width = "280px";
+    }
+    function closeSidebar() {
+        document.getElementById("sidebar").style.width = "0";
+    }
+</script>
+<script>
+
+(function () {
+
+    // Unique variable names
+    var textList_master = [
+        "Your Health, Our Priority",
+        "Stay Healthy, Stay Safe",
+        "Trusted Medicines, Delivered with Care",
+        "Your Wellness Starts Here"
+    ];
+
+    var textIndex_master = 0;
+    var textElement_master = null;
+
+    window.addEventListener("load", function () {
+
+        textElement_master = document.getElementById("changingText");
+
+        // Safety check (important)
+        if (!textElement_master) return;
+
+        // Default first text
+        textElement_master.innerText = textList_master[textIndex_master];
+
+        // Start interval
+        setInterval(changeText_master, 4000);
+    });
+
+    function changeText_master() {
+
+        if (!textElement_master) return;
+
+        textElement_master.style.opacity = 0;
+
+        setTimeout(function () {
+
+            textIndex_master = (textIndex_master + 1) % textList_master.length;
+            textElement_master.innerText = textList_master[textIndex_master];
+
+            textElement_master.style.opacity = 1;
+
+        }, 500);
+    }
+
+})();
+
+</script>
+</form>
+</body>
+</html>

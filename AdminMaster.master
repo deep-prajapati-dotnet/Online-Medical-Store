@@ -1,0 +1,267 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="AdminMaster.master.cs" Inherits="AdminMaster" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>
+    <asp:ContentPlaceHolder ID="TitleContent" runat="server">
+        Admin Panel
+    </asp:ContentPlaceHolder>
+    </title>
+
+    <style>
+       body { 
+    margin:0 !important; 
+    font-family: Arial !important; 
+    background:#f4f6f9 !important; 
+}
+
+/* Sidebar */
+.sidebar {
+    width:220px !important;
+    height:100vh !important;
+    background:#1f2a38 !important;
+    position:fixed !important;
+    color:white !important;
+    padding-top:20px !important;
+    padding-bottom:20px !important;
+    box-sizing:border-box !important; 
+    overflow-y:auto !important;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 5px;
+}
+
+.sidebar h2 {
+    color:#ffffff !important;
+    text-align:center !important;
+    margin-bottom:20px !important;
+    letter-spacing:1px !important;
+}
+
+.sidebar a {
+    display:block !important;
+    color:white !important;
+    padding:12px 20px !important;
+    text-decoration:none !important;
+    line-height:20px !important;
+}
+
+.sidebar a:hover { background:#34495e !important; }
+
+/* Sidebar Card */
+.sidebar-card {
+    background:#2f3e4e !important;   
+    margin-bottom:15px !important;
+    border-radius:12px !important;
+    padding:12px !important;
+    box-shadow:0px 2px 6px rgba(0,0,0,0.3) !important;
+}
+
+.sidebar-card-title {
+    color:#4fc3f7 !important;   
+    font-weight:bold !important;
+    margin-bottom:10px !important;
+    font-size:15px !important;
+}
+
+.sidebar-card a {
+    display:block !important;
+    padding:8px 10px !important;
+    color:#e0e0e0 !important;   
+    text-decoration:none !important;
+    border-radius:6px !important;
+    font-size:14px !important;
+    transition:0.3s !important;
+}
+
+.sidebar-card a:hover {
+    background:#4fc3f7 !important;
+    color:#000 !important;
+}
+
+.sidebar-card a.active {
+    background:#00c853 !important;
+    color:white !important;
+}
+
+/* Main */
+.main { 
+    margin-left:220px !important; 
+    padding:20px !important; 
+}
+
+/* Topbar */
+.topbar {
+    display:flex !important;
+    justify-content:space-between !important;
+    align-items:center !important;
+    background:white !important;
+    padding:12px 20px !important;
+    border-radius:10px !important;
+    margin-bottom:20px !important;
+}
+
+/* Right side */
+.topbar-right {
+    display:flex !important;
+    align-items:center !important;
+    gap:15px !important;
+}
+
+/* Logout button */
+.topbar-right input[type="submit"]{
+    background-color:#ff4d4d !important;
+    color:white !important;
+    border:none !important;
+    padding:8px 15px !important;
+    border-radius:6px !important;
+    cursor:pointer !important;
+    font-weight:500 !important;
+    width:auto !important; /* VERY IMPORTANT */
+}
+.topbar-right input[type="submit"]:hover {
+    background-color:#e60000 !important;
+}
+
+/* Profile image FIX */
+.topbar img,
+#imgProfile {
+    width:40px !important;
+    height:40px !important;
+    border-radius:50% !important;
+    border:2px solid #ddd !important;
+    cursor:pointer !important;
+    transition:0.3s !important;
+}
+
+#imgProfile:hover {
+    transform:scale(1.1) !important;
+    border-color:#007bff !important;
+}
+    </style>
+
+    <asp:ContentPlaceHolder ID="head" runat="server" />
+</head>
+
+<body>
+<form id="form1" runat="server">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h2>Admin</h2>
+
+        <!-- Card 0 -->
+        <div class="sidebar-card">
+            <div class="sidebar-card-title">🏠 Dashboard</div>
+            <a href="AdminDashboard.aspx">Dashboard</a>
+        </div>
+        <!-- Card 1 -->
+        <div class="sidebar-card">
+            <div class="sidebar-card-title">💊 Medicine Management</div>
+
+            <a href="MainCategory.aspx">Main Category</a>
+            <a href="SubCategory.aspx">Sub Category</a>
+            <a href="Medicines.aspx">Medicines</a>
+            <a href="ManageMedicineImages.aspx">Manage Images</a>
+            <a href="StockManagement.aspx">Stock Management</a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="sidebar-card">
+            <div class="sidebar-card-title">📦 Orders Management</div>
+
+            <a href="Orders.aspx">Orders</a>
+            <a href="ConfirmedOrders.aspx">Confirm Order</a>
+            <a href="ManageReturnOrders.aspx">Return Orders</a>
+            <a href="ManagePayments.aspx">Manage Payments</a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="sidebar-card">
+            <div class="sidebar-card-title">📊 Reports & Others</div>
+
+            <a href="SalesReport.aspx">Sales Report</a>
+            <a href="AdminMisuseReport.aspx">Misuse Medicine Report</a>
+            <a href="ManageUser.aspx">Manage Users</a>
+        </div>
+
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main">
+
+        <!-- Header -->
+        <div class="topbar">
+            
+            <div>Welcome Admin 👋</div>
+
+            <div class="topbar-right">
+                <asp:ImageButton ID="imgProfile" runat="server"
+                    ImageUrl="~/ExtraImages/account.png"
+                    Width="40px"
+                    OnClick="imgProfile_Click" />
+
+                <asp:Button ID="btnLogout" runat="server"
+                    Text="Logout"
+                    OnClick="btnLogout_Click" />
+            </div>
+                <!-- Profile Box -->
+    <asp:Panel ID="pnlProfile" runat="server" Visible="false"
+        Style="position:absolute; right:0; top:100px; width:250px;
+        background:#fff; border:1px solid #ccc; padding:15px;
+        box-shadow:0 0 10px #aaa; border-radius:10px;">
+
+        <h4>👤 Admin Profile</h4>
+
+        Name:
+        <asp:TextBox ID="txtName" runat="server"></asp:TextBox><br /><br />
+
+        Email:
+        <asp:TextBox ID="txtEmail" runat="server" ReadOnly="true"></asp:TextBox><br /><br />
+
+        Password:
+        <asp:TextBox ID="txtPassword" runat="server" TextMode="Password"></asp:TextBox><br /><br />
+        <span id="eyeIcon" onclick="togglePassword()"
+        style="position:absolute; right:15px; top:66%; transform:translateY(-50%);
+        cursor:pointer; font-size:16px;">
+        👁️
+    </span>
+        <asp:Button ID="btnUpdate" runat="server" Text="Update"
+            OnClick="btnUpdate_Click" />
+
+        <br /><br />
+        <asp:Label ID="lblProfileMsg" runat="server"></asp:Label>
+
+    </asp:Panel>
+            <script>
+function togglePassword() {
+    var txt = document.getElementById('<%= txtPassword.ClientID %>');
+    var icon = document.getElementById("eyeIcon");
+
+    if (txt.type === "password") {
+        txt.type = "text";
+        icon.innerHTML = "🙈";
+    } else {
+        txt.type = "password";
+        icon.innerHTML = "👁️";
+    }
+}
+</script>
+        </div>
+
+        <!-- Dynamic Page Content -->
+        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server" />
+     
+    </div>
+
+</form>
+</body>
+</html>
