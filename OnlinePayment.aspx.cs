@@ -19,8 +19,8 @@ public partial class OnlinePayment : System.Web.UI.Page
             lblAmount.Text = amount;
 
             // =============== CHANGE YOUR UPI ID HERE ======================
-            string upiID = "pdeep2032@okaxis";
-            string payeeName = "Deep Prajapati";      
+            string upiID = "your upi id ";
+            string payeeName = "your name";      
             // =============================================================
 
             string upiLink =
