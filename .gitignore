@@ -7,6 +7,9 @@ obj/
 *.user
 *.suo
 
+# Ignore sample project
+WebSite1/
+
 # Backup folders
 Backup Database/
 ppt & srs/
